@@ -2,23 +2,25 @@
 
 Monte Carlo return-on-investment simulation for Stata, with tornado export.
 
-`roisim` answers the money question with a range a board can plan against,
-not a single ratio that quietly hinges on one shaky input. You give it an
+`roisim` reports a program's return on investment as a distribution that a
+board can plan against, rather than a single ratio that may depend heavily
+on one uncertain input. You give it an
 effect estimate with its standard error, plausible bounds on the program
 cost, and a discount rate and horizon. It draws every uncertain input
 thousands of times, computes the return on investment for each draw, and
-reports the percentile distribution alongside the number a board actually
-wants: the break-even probability, Pr(ROI > 0). A median ROI of 1.5 with a
-tenth percentile of 0.4 says even a pessimistic draw still returns forty
-cents net on the dollar — which the bare 1.5 never could.
+reports the percentile distribution alongside the break-even probability,
+Pr(ROI > 0), the share of draws in which discounted benefits exceed the
+cost. A median ROI of 1.5 with a tenth percentile of 0.4 means that 9 in 10
+draws return at least forty cents net on the dollar, which the single ratio
+of 1.5 does not show.
 
-It also tells stakeholders what to argue about. A one-way sensitivity sweep
+It also shows which inputs matter most. A one-way sensitivity sweep
 holds every input at its central value, swings one input at a time from the
 low to the high end of its plausible range, and records how far the ROI
 moves. The `saving()` option writes that table to a CSV file, sorted longest
-swing first, ready for a tornado bar chart. Boards that see the tornado stop
-litigating the discount rate and concentrate on the one or two inputs that
-actually drive the result.
+swing first, ready for a tornado bar chart. With the tornado in hand, a
+board can focus its discussion on the one or two inputs that move the ROI
+most.
 
 The command touches no data in memory, ships no datasets, and makes no
 network calls. Everything is left in `r()` for programmatic use.
@@ -56,8 +58,8 @@ graph hbar (asis) swing, over(input, sort(1) descending) ///
 The model each replication: effect ~ Normal(effect, se); cost ~
 Uniform(costlow, costhigh); annual benefit = njoiners x value x effect draw;
 PV of benefits discounts that benefit over the horizon; ROI = (PV − cost) /
-cost. ROI is a net return per dollar: 0 means the program exactly pays for
-itself. With `discountrange()` or `horizonrange()`, the rate or the number
+cost. ROI is a net return per dollar: 0 means discounted benefits exactly
+equal the cost. With `discountrange()` or `horizonrange()`, the rate or the number
 of years is drawn each replication too; otherwise they stay fixed and are
 omitted from the tornado sweep (`r(n_swept)` records how many inputs were
 swept).
