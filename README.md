@@ -103,6 +103,14 @@ rate.
 
 MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Eric A. Booth.
 
+## Companion book
+
+`roisim` is used in Chapter 8 of:
+
+Booth, E. A., and E. Teas. January 2027. *Applied Program Evaluation Using Stata:
+A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Press.
+<https://ericabooth.github.io/applied-evaluation-stata/>
+
 ## Authors
 
 Eric A. Booth, Sr Researcher, Texas 2036
