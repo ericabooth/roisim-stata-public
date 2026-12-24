@@ -30,7 +30,7 @@ network calls. Everything is left in `r()` for programmatic use.
 From GitHub:
 
 ```stata
-net install roisim, from("https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/") replace force
+net install roisim, from("https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/") replace
 help roisim
 ```
 
