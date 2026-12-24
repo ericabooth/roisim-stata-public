@@ -95,10 +95,7 @@ rate.
 ## Changelog
 
 - 0.1.1 (2026-11-09): `saving()` adds `.csv` when the file name has no
-  extension even if a folder in the path contains a dot (before,
-  `saving("my.proj/tornado")` wrote a file with no extension). A file
-  name in compound quotes is no longer rejected as empty. The test
-  battery finds the package folder itself.
+  extension, and accepts a file name in compound quotes.
 - 0.1.0 (2026-07-06): first release.
 
 ## License
