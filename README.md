@@ -34,10 +34,12 @@ net install roisim, from("https://raw.githubusercontent.com/ericabooth/roisim-st
 help roisim
 ```
 
+Requires Stata 16.0 or newer. No dependencies.
+
 ## Quick start
 
 A job-training program: an estimated earnings gain of $3,000 per participant
-per year (SE $900), a total cost between $3,800 and $4,600 per seat cohort,
+per year (SE $900), a total cost between $3,800 and $4,600 for one participant,
 benefits persisting 3 to 5 years, discounted at 2 to 7 percent:
 
 ```stata
@@ -111,7 +113,6 @@ Booth, E. A., and E. Teas. January 2027. *Applied Program Evaluation Using Stata
 A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Press.
 <https://ericabooth.github.io/applied-evaluation-stata/>
 
-## Authors
+## Author
 
-Eric A. Booth, Sr Researcher, Texas 2036
-Support: eric.a.booth@gmail.com
+Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com).
