@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.1.2  2026-12-27}{...}
+{* *! version 0.1.3  2026-12-27}{...}
 {viewerjumpto "Syntax" "roisim##syntax"}{...}
 {viewerjumpto "Description" "roisim##description"}{...}
 {viewerjumpto "Options" "roisim##options"}{...}
