@@ -18,9 +18,8 @@ It also shows which inputs matter most. A one-way sensitivity sweep
 holds every input at its central value, swings one input at a time from the
 low to the high end of its plausible range, and records how far the ROI
 moves. The `saving()` option writes that table to a CSV file, sorted longest
-swing first, ready for a tornado bar chart. With the tornado in hand, a
-board can focus its discussion on the inputs that move the ROI
-most.
+swing first, ready for a tornado bar chart. A board can then
+discuss the inputs that move the ROI most.
 
 The command does not change the data in memory, includes no datasets, and makes no
 network calls. Everything is left in `r()` for programmatic use.
