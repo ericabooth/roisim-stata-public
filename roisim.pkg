@@ -1,8 +1,8 @@
 v 3
 d roisim: Monte Carlo return-on-investment simulation with tornado export
 d
-d roisim answers the money question with a range instead of a single
-d ratio. It draws each uncertain input (effect, cost, and optionally
+d roisim reports the return on investment of a program as a
+d distribution. It draws each uncertain input (effect, cost, and optionally
 d the discount rate and horizon) many times, computes the return on
 d investment for every draw, and reports the percentile distribution
 d and the break-even probability Pr(ROI > 0). A one-way sensitivity
@@ -14,6 +14,6 @@ d
 d Author: Eric A. Booth, Sr Researcher, Texas 2036
 d Support: eric.a.booth@gmail.com
 d
-d Distribution-Date: 20261224
+d Distribution-Date: 20261227
 f roisim.ado
 f roisim.sthlp

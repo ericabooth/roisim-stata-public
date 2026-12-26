@@ -19,10 +19,10 @@ holds every input at its central value, swings one input at a time from the
 low to the high end of its plausible range, and records how far the ROI
 moves. The `saving()` option writes that table to a CSV file, sorted longest
 swing first, ready for a tornado bar chart. With the tornado in hand, a
-board can focus its discussion on the one or two inputs that move the ROI
+board can focus its discussion on the inputs that move the ROI
 most.
 
-The command touches no data in memory, ships no datasets, and makes no
+The command does not change the data in memory, includes no datasets, and makes no
 network calls. Everything is left in `r()` for programmatic use.
 
 ## Install
@@ -80,7 +80,7 @@ See `help roisim` for the full model, all options, and more examples.
 | `r(reps)` | number of replications |
 | `r(n_swept)` | number of inputs in the tornado sweep |
 | `r(effect)`, `r(se)`, `r(costlow)`, `r(costhigh)`, `r(njoiners)`, `r(value)` | inputs as given |
-| `r(pct)` | 1 x 9 matrix of the nine percentiles |
+| `r(pct)` | 1 x 9 matrix of the percentiles |
 | `r(tornado)` | n_swept x 6 matrix: low, central, high, roi_low, roi_high, swing |
 | `r(cmd)`, `r(saving)` | command name; CSV path when `saving()` was given |
 
