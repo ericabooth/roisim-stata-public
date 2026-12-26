@@ -1,5 +1,5 @@
 v 3
-d roisim: Monte Carlo return-on-investment simulation with tornado-chart export
+d roisim: simulate return on investment and rank its inputs
 d
 d roisim draws uncertain program inputs many times (the effect, the cost,
 d and optionally the discount rate and horizon), computes the return on
