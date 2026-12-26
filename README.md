@@ -83,7 +83,7 @@ See `help roisim` for the full model, all options, and more examples.
 | `r(tornado)` | n_swept x 6 matrix: low, central, high, roi_low, roi_high, swing |
 | `r(cmd)`, `r(saving)` | command name; CSV path when `saving()` was given |
 
-## Limitations (v0.1.1)
+## Limitations
 
 The effect is Normal, the cost is Uniform, and draws are independent across
 inputs; correlated draws and other distribution families are not supported.
@@ -93,6 +93,8 @@ rate.
 
 ## Changelog
 
+- 0.1.2 (2026-12-27): a space separates the columns of the printed tornado table
+  at every width.
 - 0.1.1 (2026-11-09): `saving()` adds `.csv` when the file name has no
   extension, and accepts a file name in compound quotes.
 - 0.1.0 (2026-07-06): first release.

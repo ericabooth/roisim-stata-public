@@ -1,5 +1,6 @@
-*! version 0.1.1  09nov2026  Eric A. Booth, Sr Researcher, Texas 2036
+*! version 0.1.2  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036
 *! roisim: Monte Carlo return-on-investment simulation with tornado export
+* 0.1.2  27dec2026  a space separates the tornado columns at every width
 * 0.1.1  09nov2026  saving() adds .csv when the file name has no extension, and
 *                   accepts compound quotes
 * 0.1.0  06jul2026  first release
@@ -251,10 +252,19 @@ program define roisim, rclass
     local rnames : rownames `T'
     forvalues i = 1/`nswept' {
         local rn : word `i' of `rnames'
-        di as txt %10s "`rn'" as res ///
-            %11.0g el(`T',`i',1) %11.0g el(`T',`i',3) ///
-            %11.3f el(`T',`i',4) %11.3f el(`T',`i',5) ///
-            %9.3f  el(`T',`i',6)
+        * a number that fills its whole column is shown in a shorter format,
+        * so that a space always separates it from the column before it
+        foreach j in 1 3 4 5 6 {
+            local wd = cond(`j' == 6, 9, 11)
+            local fm = cond(`j' < 4, "%11.0g", "%`wd'.3f")
+            local c`j' : display `fm' el(`T',`i',`j')
+            if strlen(strtrim("`c`j''")) >= `wd' {
+                local c`j' : display %`=`wd'-1'.0g el(`T',`i',`j')
+            }
+            local c`j' = strtrim("`c`j''")
+        }
+        di as txt %10s "`rn'" as res %11s "`c1'" %11s "`c3'" ///
+            %11s "`c4'" %11s "`c5'" %9s "`c6'"
     }
     if `dosave' di as txt "  tornado table saved to " as res `"`svfile'"'
     di
